@@ -1,6 +1,9 @@
-import tkinter as tk
+import customtkinter as ctk
 from generador import generar_credenciales
 from exportador import exportar_csv, exportar_txt
+
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("blue")
 
 def generar():
     cantidad = int(entry.get())
@@ -10,31 +13,34 @@ def generar():
 
     if formato == "CSV":
         exportar_csv(credenciales)
-        resultado.config(text="Archivo CSV generado")
+        resultado.configure(text="Archivo CSV generado")
     else:
         exportar_txt(credenciales)
-        resultado.config(text="Archivo TXT generado")
+        resultado.configure(text="Archivo TXT generado")
 
 
-def iniciar_interfaz():
-    global entry, resultado, formato_var
+app = ctk.CTk()
+app.title("Generador de Credenciales - Samuel Quiroz Rincón")
+app.geometry("400x300")
 
-    ventana = tk.Tk()
-    ventana.title("Generador de Credenciales")
+titulo = ctk.CTkLabel(app, text="Generador de Credenciales - Samuel Quiroz Rincón", font=("Arial", 20))
+titulo.pack(pady=20)
 
-    tk.Label(ventana, text="Cantidad de usuarios").pack()
+entry = ctk.CTkEntry(app, placeholder_text="Cantidad de usuarios")
+entry.pack(pady=10)
 
-    entry = tk.Entry(ventana)
-    entry.pack()
+formato_var = ctk.StringVar(value="CSV")
 
-    formato_var = tk.StringVar(value="CSV")
+radio_csv = ctk.CTkRadioButton(app, text="Exportar CSV", variable=formato_var, value="CSV")
+radio_csv.pack()
 
-    tk.Radiobutton(ventana, text="CSV", variable=formato_var, value="CSV").pack()
-    tk.Radiobutton(ventana, text="TXT", variable=formato_var, value="TXT").pack()
+radio_txt = ctk.CTkRadioButton(app, text="Exportar TXT", variable=formato_var, value="TXT")
+radio_txt.pack()
 
-    tk.Button(ventana, text="Generar credenciales", command=generar).pack()
+boton = ctk.CTkButton(app, text="Generar credenciales", command=generar)
+boton.pack(pady=20)
 
-    resultado = tk.Label(ventana, text="")
-    resultado.pack()
+resultado = ctk.CTkLabel(app, text="")
+resultado.pack()
 
-    ventana.mainloop()
+app.mainloop()
